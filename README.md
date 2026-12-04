@@ -1,0 +1,45 @@
+# MakeLeaps 案件名フル表示
+
+MakeLeapsで省略表示されてしまう案件名をフル表示するChrome拡張機能です。
+
+## 機能
+
+- MakeLeapsでは見積書一覧や請求書一覧のテーブル表示において、案件名列の値の表示のされ方が、「先頭から全角5文字（半角10文字）」＋「…（三点リーダー）」＋「末尾から全角6文字（半角12文字）」という、意味不明な表示のされ方をします。
+- ではフルの案件名は一覧では見られないのかというと、案件名をhoverによりカスタムツールチップでフルの案件名が表示されるというふるまいです。
+- この省略のされ方には全く共感できないし、ツールチップでのフル表示だと1つずつしか表示できないため複数の類似案件名を見比べることもできないし、ツールチップそのものを選択することもできません。
+- 不便極まりないため、案件名列の値をそもそもフル表示に書き換えるChrome拡張機能を作りました。
+
+## インストール
+
+### Chrome ウェブストア
+
+（ストアでの公開予定はありません）
+
+### デベロッパーモード（手動インストール）
+
+1. このリポジトリをダウンロードまたはクローン
+2. Chromeで `chrome://extensions` を開く
+3. 右上の **デベロッパーモード** を有効にする
+4. **パッケージ化されていない拡張機能を読み込む** をクリックし、リポジトリのフォルダを選択
+
+## 使い方
+
+本拡張機能はインストールするだけで動作します。ポップアップ画面やオプション画面はありません。
+
+## Bookmarklet版
+
+Chrome拡張機能をインストールできない場合はBookmarklet版をお使いください。
+
+```
+javascript:(()=>{const S='td[ng-bind="document.project_name"]',f=()=>document.querySelectorAll(S).forEach(d=>{let n;try{n=angular.element(d).scope().document.project_name}catch(e){}if(n&&d.textContent!==n){d.textContent=n;d.classList.remove('truncated')}});f();if(!window.__mlFN){let t;window.__mlFN=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(f,100)});window.__mlFN.observe(document.body,{childList:true,subtree:true,characterData:true})}})();
+```
+
+## 更新履歴
+
+### [1.0.0] - 2026-06-04
+
+#### 追加
+
+- 初回リリース
+
+全履歴は [CHANGELOG.md](CHANGELOG.md) を参照。
