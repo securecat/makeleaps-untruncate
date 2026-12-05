@@ -36,7 +36,7 @@ javascript:(()=>{const S='td[ng-bind="document.project_name"]',f=()=>document.qu
 
 ## 更新履歴
 
-### [1.0.0] - 2026-06-04
+### [1.0.0] - 2026-12-04
 
 #### 追加
 
