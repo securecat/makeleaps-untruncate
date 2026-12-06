@@ -36,11 +36,15 @@ If you can't install Chrome extensions in your environment, you can use the book
 
 ## Changelog
 
-### [1.0.1] - 2026-12-06
+### [1.1.0] - 2026-12-06
 
 #### Added
 
-- The custom tooltip is now also suppressed on rows whose project names have been untruncated
+- Added the English name of the extension, "MakeLeaps Untruncate", shown in non-Japanese environments
+
+#### Changed
+
+- The bookmarklet version is now provided as a file ([src/bookmarklet.js](src/bookmarklet.js))
 
 See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
@@ -84,10 +88,14 @@ Chrome拡張機能をインストールできない環境では、ブックマ�
 
 ## 更新履歴
 
-### [1.0.1] - 2026-12-06
+### [1.1.0] - 2026-12-06
 
 #### 追加
 
-- 省略を解除する行のカスタムツールチップの表示も抑制するようにした
+- 日本語以外の環境で表示される、拡張機能の英語名「MakeLeaps Untruncate」を追加
+
+#### 変更
+
+- ブックマークレット版をファイル（[src/bookmarklet.js](src/bookmarklet.js)）として提供するようにした
 
 全履歴は [CHANGELOG.md](CHANGELOG.md) を参照。
