@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "MakeLeaps 案件名フル表示"
+  },
+  "appDesc": {
+    "message": "MakeLeapsの書類一覧で、中略された案件名を全文に書き換えます"
+  }
+}

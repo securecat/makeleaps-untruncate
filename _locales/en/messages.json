@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "MakeLeaps Untruncate"
+  },
+  "appDesc": {
+    "message": "Shows the full project names that are truncated in MakeLeaps document lists."
+  }
+}

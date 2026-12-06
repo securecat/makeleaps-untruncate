@@ -6,6 +6,8 @@ MakeLeaps（https://app.makeleaps.com/ ）の書類一覧（請求書・見積�
 
 - `manifest.json` — 拡張の定義。`app.makeleaps.com/*` 全体（パス・クエリー問わず）に content script を注入する
 - `src/content.js` — 書き換え処理の本体（パスを変えたら `manifest.json` の `content_scripts[].js` も合わせて直す）
+- `src/bookmarklet.js` — ブックマークレット版（後述）。拡張からは読み込まない
+- `_locales/{en,ja}/messages.json` — 拡張の名前（`appName`）と説明（`appDesc`）。英語名は「MakeLeaps Untruncate」、日本語名は「MakeLeaps 案件名フル表示」。`default_locale` は `en`
 - `CLAUDE.md` — このファイル
 
 ビルド工程・依存パッケージはない。素の JavaScript のみで書く。
@@ -50,7 +52,7 @@ hover 時に出る自前ツールチップは、hover するまで DOM に内容
 
 ## ブックマークレット版
 
-同じ処理を1行にしたブックマークレット版を README.md に載せている（リロードのたびにクリックが必要）。ファイルとしては持たない。src/content.js のロジックを変えたら、README.md のブックマークレット（英語・日本語の両セクションに1つずつある）も合わせて更新すること。二重に実行しても監視が重複しないよう、window.__mlFN で MutationObserver を1つに保っている。
+同じ処理を1行にしたブックマークレット版を `src/bookmarklet.js` に置いている（リロードのたびにクリックが必要）。README.md からはこのファイルへリンクし、コード自体は載せない。ファイル全体をそのままブックマークの URL 欄へ貼る前提なので、`javascript:` で始まる1行だけにしておき、コメントや改行を足さないこと。`src/content.js` のロジックを変えたら、`src/bookmarklet.js` も合わせて更新すること。二重に実行しても監視が重複しないよう、window.__mlFN で MutationObserver を1つに保っている。
 
 ## 方針
 

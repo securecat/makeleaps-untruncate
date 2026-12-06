@@ -30,9 +30,9 @@ Just install the extension and it works. There is no popup or options page.
 
 If you can't install Chrome extensions in your environment, you can use the bookmarklet version each time instead.
 
-```
-javascript:(()=>{const S='td[ng-bind="document.project_name"]',E=['mouseenter','mouseover','mousemove'],b=e=>e.stopImmediatePropagation(),f=()=>document.querySelectorAll(S).forEach(d=>{let n;try{n=angular.element(d).scope().document.project_name}catch(e){}if(n&&d.textContent!==n){d.textContent=n;d.classList.remove('truncated')}if(n&&!d.__noTip){E.forEach(v=>d.addEventListener(v,b,true));d.removeAttribute('title');d.removeAttribute('data-original-title');d.__noTip=true}});f();if(!window.__mlFN){let t;window.__mlFN=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(f,100)});window.__mlFN.observe(document.body,{childList:true,subtree:true,characterData:true})}})();
-```
+1. Open [src/bookmarklet.js](src/bookmarklet.js) and copy its contents (a single line)
+2. Create a new bookmark in your browser, paste the copied line into the URL field, and save it (name it as you like)
+3. Open a document list in MakeLeaps and click the bookmark (click it again after reloading the page)
 
 ## Changelog
 
@@ -78,9 +78,9 @@ MakeLeapsで省略表示されてしまう案件名をフル表示するChrome�
 
 Chrome拡張機能をインストールできない環境では、ブックマークレット版で都度対処もできます。
 
-```
-javascript:(()=>{const S='td[ng-bind="document.project_name"]',E=['mouseenter','mouseover','mousemove'],b=e=>e.stopImmediatePropagation(),f=()=>document.querySelectorAll(S).forEach(d=>{let n;try{n=angular.element(d).scope().document.project_name}catch(e){}if(n&&d.textContent!==n){d.textContent=n;d.classList.remove('truncated')}if(n&&!d.__noTip){E.forEach(v=>d.addEventListener(v,b,true));d.removeAttribute('title');d.removeAttribute('data-original-title');d.__noTip=true}});f();if(!window.__mlFN){let t;window.__mlFN=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(f,100)});window.__mlFN.observe(document.body,{childList:true,subtree:true,characterData:true})}})();
-```
+1. [src/bookmarklet.js](src/bookmarklet.js) を開き、中身（1行）をコピー
+2. ブラウザで新しいブックマークを作り、URL欄にコピーした内容を貼り付けて保存（名前は自由）
+3. MakeLeapsの書類一覧を開いたら、そのブックマークをクリック（ページを再読み込みしたら再度クリック）
 
 ## 更新履歴
 
