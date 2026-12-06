@@ -1,3 +1,24 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [1.0.1] - 2026-12-06
+
+### Added
+
+- The custom tooltip is now also suppressed on rows whose project names have been untruncated
+
+## [1.0.0] - 2026-12-04
+
+### Added
+
+- Initial release
+
+---
+
 # 更新履歴
 
 このファイルには、プロジェクトのすべての重要な変更が記録されています。
@@ -16,4 +37,3 @@
 ### 追加
 
 - 初回リリース
-
