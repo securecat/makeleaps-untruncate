@@ -1,5 +1,8 @@
 (() => {
   const SEL = 'td[ng-bind="document.project_name"]';
+  const TIP_EVENTS = ['mouseenter', 'mouseover', 'mousemove'];
+  const blockTip = e => e.stopImmediatePropagation();
+
   const fix = () => {
     if (!window.angular) return;
     document.querySelectorAll(SEL).forEach(td => {
@@ -9,8 +12,16 @@
         td.textContent = name;
         td.classList.remove('truncated');
       }
+      // 全文表示にしたセルでは hover ツールチップを出さない
+      if (name && !td.__noTip) {
+        TIP_EVENTS.forEach(ev => td.addEventListener(ev, blockTip, true));
+        td.removeAttribute('title');
+        td.removeAttribute('data-original-title');
+        td.__noTip = true;
+      }
     });
   };
+
   let t;
   new MutationObserver(() => { clearTimeout(t); t = setTimeout(fix, 100); })
     .observe(document.body, { childList: true, subtree: true, characterData: true });

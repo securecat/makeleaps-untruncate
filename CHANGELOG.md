@@ -4,6 +4,13 @@
 
 形式は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) に準拠し、
 バージョン管理は [Semantic Versioning](https://semver.org/lang/ja/) に従います。
+
+## [1.0.1] - 2026-12-06
+
+### 追加
+
+- 省略を解除する行のカスタムツールチップの表示も抑制するようにした
+
 ## [1.0.0] - 2026-12-04
 
 ### 追加

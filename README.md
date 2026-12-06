@@ -26,20 +26,20 @@ MakeLeapsで省略表示されてしまう案件名をフル表示するChrome�
 
 本拡張機能はインストールするだけで動作します。ポップアップ画面やオプション画面はありません。
 
-## Bookmarklet版
+## ブックマークレット版
 
-Chrome拡張機能をインストールできない場合はBookmarklet版をお使いください。
+Chrome拡張機能をインストールできない環境では、ブックマークレット版で都度対処もできます。
 
 ```
-javascript:(()=>{const S='td[ng-bind="document.project_name"]',f=()=>document.querySelectorAll(S).forEach(d=>{let n;try{n=angular.element(d).scope().document.project_name}catch(e){}if(n&&d.textContent!==n){d.textContent=n;d.classList.remove('truncated')}});f();if(!window.__mlFN){let t;window.__mlFN=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(f,100)});window.__mlFN.observe(document.body,{childList:true,subtree:true,characterData:true})}})();
+javascript:(()=>{const S='td[ng-bind="document.project_name"]',E=['mouseenter','mouseover','mousemove'],b=e=>e.stopImmediatePropagation(),f=()=>document.querySelectorAll(S).forEach(d=>{let n;try{n=angular.element(d).scope().document.project_name}catch(e){}if(n&&d.textContent!==n){d.textContent=n;d.classList.remove('truncated')}if(n&&!d.__noTip){E.forEach(v=>d.addEventListener(v,b,true));d.removeAttribute('title');d.removeAttribute('data-original-title');d.__noTip=true}});f();if(!window.__mlFN){let t;window.__mlFN=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(f,100)});window.__mlFN.observe(document.body,{childList:true,subtree:true,characterData:true})}})();
 ```
 
 ## 更新履歴
 
-### [1.0.0] - 2026-12-04
+### [1.0.1] - 2026-12-06
 
 #### 追加
 
-- 初回リリース
+- 省略を解除する行のカスタムツールチップの表示も抑制するようにした
 
 全履歴は [CHANGELOG.md](CHANGELOG.md) を参照。
